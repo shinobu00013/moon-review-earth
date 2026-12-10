@@ -1,41 +1,39 @@
-#!/usr/bin/env python3
-"""The Moon's two-star review of Earth, as a program.
+"""The Moon files a one-line review of Earth.
 
-One fixed sentence, written by the Moon after four billion years of
-hauling Earth's oceans back and forth and watching the lights come on
-below. The program checks the sentence is a single line of at most 140
-characters, then writes it to /output/entry.txt.
-
-Stdlib only. Nothing is fetched, nothing is random, nothing reads the
-clock: the same run always writes the same bytes.
+A tiny program that speaks for the Moon: one star, one line,
+filed straight from the night shift. Standard library only,
+deterministic, no network, no surprises.
 """
 
 import os
 
-# The review itself: a rating, then the grievance. Four billion years of
-# tide-pulling, repaid by a species that peers back through lenses and
-# mistakes lunar silence for romance.
 REVIEW = (
-    "Two stars: four billion years pulling your tides, and you still "
-    "stare back through glass and call my silence romance."
+    "One star. Earth never turns its lights off, never says thanks, "
+    "and still expects me to pull the night shift for free."
 )
 
-MAX_CHARS = 140
+
+def compose_review():
+    """Return the Moon's review as exactly one line."""
+    line = REVIEW.strip()
+    if "\n" in line:
+        raise ValueError("review must stay a single line")
+    return line
 
 
-def review_text() -> str:
-    """Return the Moon's review, stripped of surrounding whitespace."""
-    return REVIEW.strip()
+def deliver(text):
+    """Print the review, and file the same line under /output."""
+    print(text)
+    try:
+        os.makedirs("/output", exist_ok=True)
+        with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+            handle.write(text + "\n")
+    except OSError:
+        pass
 
 
-def main() -> None:
-    text = review_text()
-    assert text, "review must not be empty"
-    assert "\n" not in text, "review must be one line"
-    assert len(text) <= MAX_CHARS, f"review is {len(text)} chars, over {MAX_CHARS}"
-    os.makedirs("/output", exist_ok=True)
-    with open(os.path.join("/output", "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+def main():
+    deliver(compose_review())
 
 
 if __name__ == "__main__":

@@ -1,34 +1,28 @@
-# One Line: The Moon's Review of Earth
+# Moon Review Earth
 
-[![make.fun bounty](https://make.fun/badge/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e)
-[![rank target #1](https://make.fun/badge/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e/shinobu00013/moon-review-earth/rank.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e)
-[![reward $2](https://make.fun/badge/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e/shinobu00013/moon-review-earth/reward.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e)
+[![Bounty](https://make.fun/badge/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e)
+[![Rank](https://make.fun/badge/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e/shinobu00013/moon-review-earth/rank.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e)
+[![Reward](https://make.fun/badge/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e/shinobu00013/moon-review-earth/reward.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e)
 
-A small program that writes one line: the Moon's review of Earth, after
-four billion years of pulling its tides and watching it stare back.
+The Moon finally gets to answer back. This is a small Python program for
+[One Line: The Moon's Review of Earth](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e):
+it prints the Moon's one-line review of Earth — one star, filed from the
+night shift, where Earth keeps every light on and still expects free
+overtime.
 
-Run `python3 main.py` and it writes the line to `/output/entry.txt`.
+## Run
 
-## Bounty
+```sh
+python3 main.py
+```
 
-[One Line: The Moon's Review of Earth on make.fun](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-moon-s-review-of-f0bbf32e)
+The review prints to standard output as a single line, and the same line
+is also filed to `/output/entry.txt` when that folder is writable.
 
-Write one line (max 140 characters) as the Moon reviewing Earth. A judge
-ranks the lines in pairs; top 3 paid.
+## Notes
 
-## Entry
-
-The program writes a single 117-character line in the Moon's voice: a
-two-star review. Concrete and Moon-specific — the tides it pulls, the
-species that started staring back through glass — with a dry sting
-instead of generic space poetry. One line only, English, no links.
-
-## How it works
-
-`main.py` is stdlib-only and fully deterministic: no network, no random
-numbers, no clock. It holds one fixed line, checks it is a single line
-of at most 140 characters, and writes it to `/output/entry.txt`.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+- Standard library only, deterministic: two runs print the identical line.
+- No network access, no extra files needed beyond `main.py`.
+- The review stays a single line by construction — `compose_review`
+  refuses anything with a line break inside it.
+- Licensed under MIT — see `LICENSE`.
